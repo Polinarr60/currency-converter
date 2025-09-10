@@ -1,0 +1,30 @@
+.root {
+  display: flex;
+  gap: 12px;
+  height: 42px;
+  padding: 6px 8px;
+}
+
+.currencyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue-700-color);
+  width: 30px;
+  height: auto;
+  aspect-ratio: 1;
+  background: #eff6ff;
+  border: 1px solid #bedbff;
+  border-radius: 50%;
+}
+
+.currencyInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.currencyAbbr {
+  font-size: 14px;
+}

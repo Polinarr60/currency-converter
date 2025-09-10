@@ -1,0 +1,32 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fafafa;
+  border: 3px solid #dbeafe;
+  border-radius: 8px;
+  padding: 12px 8px;
+}
+
+.searchIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  aspect-ratio: 1;
+  color: var(--neutral-950-color);
+}
+
+.searchInput {
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  color: var(--neutral-950-color);
+
+  &:focus {
+    outline: none;
+    border: none;
+  }
+}

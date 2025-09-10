@@ -1,0 +1,15 @@
+.root {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 4px 8px;
+  gap: 4px;
+  border: var(--border-width) solid #b9f8cf;
+  border-radius: var(--border-radius);
+  color: var(--green-700-color);
+  background: #f0fdf4;
+}
+
+.text {
+  line-height: 10px;
+}

@@ -1,0 +1,33 @@
+.root {
+  padding: 16px;
+  max-width: 440px;
+  max-height: 440px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background-color: #fff;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 16px;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #737373;
+  width: 20px;
+  height: 20px;
+}
+
+.description {
+  color: var(--neutral-500-color);
+}

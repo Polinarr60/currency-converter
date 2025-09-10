@@ -1,0 +1,6 @@
+.root {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  color: var(--neutral-500-color);
+}
