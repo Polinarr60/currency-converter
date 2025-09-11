@@ -7,8 +7,8 @@ function App() {
   const {
     amount,
     setAmount,
-    fromCurrency,
-    toCurrency,
+    chosenCurrencies,
+    setChosenCurrencies,
     swapCurrencies,
     conversionResult,
   } = useCurrencyConverter();
@@ -17,27 +17,20 @@ function App() {
       <MainPage
         header={<Header />}
         leftSide={
-          fromCurrency &&
-          toCurrency && (
-            <Converter
-              amount={amount}
-              setAmount={setAmount}
-              fromCurrency={fromCurrency}
-              toCurrency={toCurrency}
-              swapCurrencies={swapCurrencies}
-            />
-          )
+          <Converter
+            amount={amount}
+            setAmount={setAmount}
+            chosenCurrencies={chosenCurrencies}
+            setChosenCurrencies={setChosenCurrencies}
+            swapCurrencies={swapCurrencies}
+          />
         }
         rightSide={
-          fromCurrency &&
-          toCurrency && (
-            <Conversion
-              amount={amount}
-              fromCurrency={fromCurrency}
-              toCurrency={toCurrency}
-              conversionResult={conversionResult}
-            />
-          )
+          <Conversion
+            amount={amount}
+            chosenCurrencies={chosenCurrencies}
+            conversionResult={conversionResult}
+          />
         }
       />
       <ModalContainer />

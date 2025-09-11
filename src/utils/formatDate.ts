@@ -1,6 +1,6 @@
 export const formatDate = (
   date: string | Date,
-  locale: string = 'ru-RU'
+  locale: string = 'en-EN'
 ): string => {
   const convertedDate = new Date(date);
 

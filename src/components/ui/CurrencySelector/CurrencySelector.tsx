@@ -3,17 +3,12 @@ import clsx from 'clsx';
 import { CrossIcon } from 'components/ui/icons';
 import CurrencySelectorInput from 'components/ui/CurrencySelectorInput/CurrencySelectorInput';
 import { useState } from 'react';
-
-interface Currency {
-  code: string;
-  name: string;
-  symbol: string;
-}
+import CurrencySelectorList from 'components/ui/CurrencySelectorList/CurrencySelectorList';
 
 interface CurrencySelectorProps {
-  onSelect?: (currency: Currency) => void;
-  onClose?: () => void;
-  selectedCurrency?: string;
+  onSelect: (currency: string) => void;
+  onClose: () => void;
+  selectedCurrency: string;
 }
 
 export default function CurrencySelector({
@@ -35,6 +30,10 @@ export default function CurrencySelector({
         specific currency.
       </p>
       <CurrencySelectorInput value={searchTerm} onChange={setSearchTerm} />{' '}
+      <CurrencySelectorList
+        selectedCurrency={selectedCurrency}
+        onClick={onSelect}
+      />
     </div>
   );
 }

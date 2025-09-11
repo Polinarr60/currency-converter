@@ -1,78 +1,88 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useCurrencyContext } from 'contexts';
-import { ICurrency } from 'types';
+import { IChosenCurrencies } from 'types';
+import { useDebounce } from 'utils';
 
 interface UseCurrencyConverterRes {
   amount: string;
   setAmount: (value: string) => void;
-  fromCurrency: ICurrency | null;
-  setFromCurrency: (value: ICurrency) => void;
-  toCurrency: ICurrency | null;
-  setToCurrency: (value: ICurrency) => void;
+  chosenCurrencies: IChosenCurrencies;
+  setChosenCurrencies: (value: IChosenCurrencies) => void;
   swapCurrencies: () => void;
-  conversionResult: number;
+  conversionResult: number | null;
 }
 
 export const useCurrencyConverter = (): UseCurrencyConverterRes => {
   const { currencies, baseCurrency } = useCurrencyContext();
 
   const [amount, setAmount] = useState<string>('');
+  const [debouncedAmount, setDebouncedAmount] = useState<string>('');
 
-  const [fromCurrency, setFromCurrency] = useState<ICurrency | null>(
-    currencies?.[baseCurrency || 'EUR'] || null
-  );
-  const [toCurrency, setToCurrency] = useState<ICurrency | null>(
-    currencies?.['USD'] || null
-  );
+  const debouncedSetAmount = useDebounce((value: string) => {
+    setDebouncedAmount(value);
+  }, 250);
 
-  useEffect(() => {
-    if (currencies && baseCurrency) {
-      setFromCurrency(currencies[baseCurrency]);
-      setToCurrency(currencies['USD']);
+  const [chosenCurrencies, setChosenCurrencies] = useState<IChosenCurrencies>({
+    from: currencies?.[baseCurrency || 'EUR'] || null,
+    to: currencies?.[baseCurrency || 'EUR'] || null,
+  });
+
+  const conversionResult = useMemo(() => {
+    if (!chosenCurrencies.from || !chosenCurrencies.to || !currencies) {
+      return null;
     }
-  }, [currencies, baseCurrency]);
 
-  const [conversionResult, setConversionResult] = useState<number>(0);
+    if (chosenCurrencies.from.rate < 0 || chosenCurrencies.to.rate < 0) {
+      return null;
+    }
 
-  const convertCurrency = () => {
-    if (!fromCurrency || !toCurrency || !currencies) return;
-    if (fromCurrency.abbr === toCurrency.abbr) return;
+    if (chosenCurrencies.from.code === chosenCurrencies.to.code) {
+      return +debouncedAmount;
+    }
+
+    if (!debouncedAmount) {
+      return null;
+    }
 
     let rate: number;
 
-    if (fromCurrency.abbr === baseCurrency) {
-      rate = currencies[toCurrency.abbr].rate || 1;
-    } else if (toCurrency.abbr === baseCurrency) {
-      rate = 1 / (currencies[fromCurrency.abbr].rate || 1);
+    if (chosenCurrencies.from.code === baseCurrency) {
+      rate = currencies[chosenCurrencies.to.code].rate || 1;
+    } else if (chosenCurrencies.to.code === baseCurrency) {
+      rate = 1 / (currencies[chosenCurrencies.from.code].rate || 1);
     } else {
-      const fromRate = currencies[fromCurrency.abbr].rate || 1;
-      const toRate = currencies[toCurrency.abbr].rate || 1;
+      const fromRate = currencies[chosenCurrencies.from.code].rate || 1;
+      const toRate = currencies[chosenCurrencies.to.code].rate || 1;
       rate = toRate / fromRate;
     }
 
-    setConversionResult(+amount * rate);
-  };
+    return +debouncedAmount * rate;
+  }, [debouncedAmount, chosenCurrencies, currencies, baseCurrency]);
 
-  const swapCurrencies = () => {
-    setFromCurrency(toCurrency);
-    setToCurrency(fromCurrency);
-  };
+  const swapCurrencies = () =>
+    setChosenCurrencies(prev => ({ from: prev.to, to: prev.from }));
 
   const handleAmountChange = (value: string) => {
     if (value === '' || /^[0-9]+([.,][0-9]+)?$/.test(value)) {
       setAmount(value);
+      debouncedSetAmount(value);
     }
   };
 
-  useEffect(() => convertCurrency(), [fromCurrency, toCurrency, amount]);
+  useEffect(() => {
+    if (currencies && baseCurrency) {
+      setChosenCurrencies({
+        from: currencies[baseCurrency],
+        to: currencies[baseCurrency],
+      });
+    }
+  }, [currencies, baseCurrency]);
 
   return {
     amount,
     setAmount: handleAmountChange,
-    fromCurrency,
-    setFromCurrency,
-    toCurrency,
-    setToCurrency,
+    chosenCurrencies,
+    setChosenCurrencies,
     swapCurrencies,
     conversionResult,
   };

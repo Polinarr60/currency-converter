@@ -12,7 +12,11 @@ export default function CurrencySelectorInput({
   onChange,
 }: CurrencySelectorInputProps) {
   return (
-    <div className={styles.root}>
+    <div
+      className={clsx(styles.root, {
+        [styles.fullfilled]: value,
+      })}
+    >
       <div className={styles.searchIcon}>
         <SearchIcon />
       </div>

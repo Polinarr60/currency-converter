@@ -17,4 +17,12 @@
 
 .leftSide {
   flex: 1;
+  max-height: 193px;
+}
+
+.rightSide {
+  flex: 1;
+  min-height: 318px;
+  max-width: 336px;
+  min-height: 318px;
 }

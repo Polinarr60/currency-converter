@@ -8,3 +8,4 @@ export { default as Converter } from './Converter/Converter';
 export { default as Currencies } from './Currencies/Currencies';
 export { default as CurrencyField } from './CurrencyField/CurrencyField';
 export { default as Conversion } from './Conversion/Conversion';
+export { default as Skeleton } from './Skeleton/Skeleton';

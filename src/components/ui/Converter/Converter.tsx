@@ -1,48 +1,55 @@
 import clsx from 'clsx';
 import styles from './Converter.module.css';
 import Currencies from 'components/ui/Currencies/Currencies';
-import { ICurrency } from 'types';
+import { IChosenCurrencies } from 'types';
+import { useCurrencyContext } from 'contexts';
+import Skeleton from 'components/ui/Skeleton/Skeleton';
 
 interface ConverterProps {
   amount: string;
   setAmount: (value: string) => void;
-  fromCurrency: ICurrency;
-  toCurrency: ICurrency;
+  chosenCurrencies: IChosenCurrencies;
+  setChosenCurrencies: (value: IChosenCurrencies) => void;
   swapCurrencies: () => void;
 }
 
 export default function Converter({
   amount,
   setAmount,
-  fromCurrency,
-  toCurrency,
+  chosenCurrencies,
+  setChosenCurrencies,
   swapCurrencies,
 }: ConverterProps) {
-  return (
-    <div className={styles.root}>
-      <div className={styles.amount}>
-        <label htmlFor="amount-input" className="h4">
-          Amount
-        </label>
-        <input
-          id="amount-input"
-          type="text"
-          className={clsx('field', 'h6', { fullfilled: amount })}
-          value={amount}
-          onChange={e => {
-            const value = e.target.value;
-            if (value === '' || /^[0-9]+([.,][0-9]+)?$/.test(value))
-              setAmount(value);
-          }}
-          placeholder="Enter amount"
-        />
-      </div>
+  const { isLoading } = useCurrencyContext();
+  const { from: fromCurrency, to: toCurrency } = chosenCurrencies;
 
-      <Currencies
-        fromCurrency={fromCurrency}
-        toCurrency={toCurrency}
-        swapCurrencies={swapCurrencies}
-      />
-    </div>
+  return (
+    <>
+      {isLoading || !fromCurrency || !toCurrency ? (
+        <Skeleton />
+      ) : (
+        <div className={styles.root}>
+          <div className={styles.amount}>
+            <label htmlFor="amount-input" className="h4">
+              Amount
+            </label>
+            <input
+              id="amount-input"
+              type="text"
+              className={clsx('field', 'h6')}
+              value={amount}
+              onChange={e => setAmount(e.target.value)}
+              placeholder="Enter amount"
+            />
+          </div>
+
+          <Currencies
+            chosenCurrencies={chosenCurrencies}
+            setChosenCurrencies={setChosenCurrencies}
+            swapCurrencies={swapCurrencies}
+          />
+        </div>
+      )}
+    </>
   );
 }

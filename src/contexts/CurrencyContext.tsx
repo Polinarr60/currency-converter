@@ -5,9 +5,10 @@ import {
   ReactNode,
   useEffect,
 } from 'react';
-import { CurrenciesObject, ICurrency } from 'types';
+import { CurrenciesObject, ICurrency, IDopCurrency } from 'types';
 import { getCurrencies } from 'utils/handleCurrencies';
-import { useError } from './ErrorContext';
+import { useError } from 'contexts/ErrorContext';
+import currenciesData from 'data/currencies.json';
 
 interface CurrencyContextType {
   currencies: CurrenciesObject | null;
@@ -15,6 +16,8 @@ interface CurrencyContextType {
   getNewCurrencies: () => Promise<void>;
   setCurrencies: (currencies: CurrenciesObject) => void;
   baseCurrency: string | null;
+  isLoading: boolean;
+  currenciesMap: Map<string, IDopCurrency>;
 }
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(
@@ -40,14 +43,21 @@ export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
   const [currencies, setCurrencies] = useState<CurrenciesObject | null>(null);
   const [updatedDate, setUpdatedDate] = useState<string | null>(null);
   const [baseCurrency, setBaseCurrency] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const currenciesMap = new Map();
+  currenciesData.forEach(currency => {
+    currenciesMap.set(currency.code, currency);
+  });
 
   const getNewCurrencies = async () => {
     try {
+      setIsLoading(true);
       const newCurrencies = await getCurrencies(baseCurrency || '');
       const currenciesObject = Object.entries(newCurrencies.rates).reduce(
         (acc, [currency, rate]) => {
           acc[currency] = {
-            abbr: currency,
+            code: currency,
             rate: rate,
           };
           return acc;
@@ -60,6 +70,8 @@ export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
       setBaseCurrency(newCurrencies.base);
     } catch (error) {
       showError(error as string);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -75,6 +87,8 @@ export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
         getNewCurrencies,
         setCurrencies,
         baseCurrency,
+        isLoading,
+        currenciesMap,
       }}
     >
       {children}

@@ -1,39 +1,41 @@
-import React from 'react';
 import clsx from 'clsx';
 import styles from './CurrencyField.module.css';
-import { useModal } from 'contexts';
+import { useCurrencyContext, useModal } from 'contexts';
 import CurrencySelector from 'components/ui/CurrencySelector/CurrencySelector';
-import { ICurrency } from 'types';
 
 interface CurrencyFieldProps {
-  currency: ICurrency;
-  currencyIcon: React.ReactNode;
+  currencyCode: string;
+  onChange: (currency: any) => void;
 }
 
 export default function CurrencyField({
-  currency,
-  currencyIcon,
+  currencyCode,
+  onChange,
 }: CurrencyFieldProps) {
-  const { openModal } = useModal();
+  const { openModal, closeModal } = useModal();
+  const { currenciesMap } = useCurrencyContext();
 
   const handleClick = () => {
-    // openModal(
-    //   'currency-selector',
-    //   <CurrencySelector
-    //     onSelect={currency => {
-    //       onCurrencyChange?.(currency);
-    //       closeModal();
-    //     }}
-    //     selectedCurrency={currency}
-    //   />
-    // );
+    openModal(
+      'currency-selector',
+      <CurrencySelector
+        onSelect={currency => {
+          onChange(currency);
+          closeModal();
+        }}
+        onClose={closeModal}
+        selectedCurrency={currencyCode}
+      />
+    );
   };
   return (
     <div className={clsx('field', styles.root)} onClick={handleClick}>
-      <div className={styles.currencyIcon}>{currencyIcon}</div>
+      <div className={clsx('h4', styles.currencyIcon)}>
+        {currenciesMap.get(currencyCode)?.symbol}
+      </div>
       <div className={styles.currencyInfo}>
-        <span className={clsx('h4', styles.currencyAbbr)}>{currency.abbr}</span>
-        <span className="h7">{currency.abbr}</span>
+        <span className={clsx('h4', styles.currencyCode)}>{currencyCode}</span>
+        <span className="h7">{currenciesMap.get(currencyCode)?.name}</span>
       </div>
     </div>
   );

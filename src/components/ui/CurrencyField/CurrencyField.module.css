@@ -16,6 +16,7 @@
   background: #eff6ff;
   border: 1px solid #bedbff;
   border-radius: 50%;
+  overflow: hidden;
 }
 
 .currencyInfo {
@@ -25,6 +26,6 @@
   gap: 2px;
 }
 
-.currencyAbbr {
+.currencyCode {
   font-size: 14px;
 }
