@@ -8,6 +8,7 @@
   border-radius: var(--border-radius);
   color: var(--green-700-color);
   background: #f0fdf4;
+  height: 23px;
 }
 
 .text {

@@ -1,20 +1,30 @@
 import { ClockIcon } from 'components/ui/icons';
 import styles from './UpdateInfo.module.css';
 import clsx from 'clsx';
+import { formatDate } from 'utils';
 
 interface UpdateInfoProps {
-  lastUpdated: string | null;
+  updatedDate: string | null;
+  isOnline: boolean;
 }
 
-export default function UpdateInfo({ lastUpdated }: UpdateInfoProps) {
+export default function UpdateInfo({ updatedDate, isOnline }: UpdateInfoProps) {
+  const getDisplayText = () => {
+    if (!isOnline) {
+      return 'Using cached rates from ...';
+    }
+
+    if (updatedDate) {
+      return `Last updated: ${formatDate(updatedDate)}`;
+    }
+
+    return 'Loading...';
+  };
+
   return (
-    <>
-      {lastUpdated && (
-        <div className={clsx('h5', styles.root)}>
-          <ClockIcon />
-          Last updated: {lastUpdated}
-        </div>
-      )}
-    </>
+    <div className={clsx('h5', styles.root)}>
+      <ClockIcon />
+      {getDisplayText()}
+    </div>
   );
 }

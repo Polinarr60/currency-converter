@@ -10,9 +10,9 @@ export default function SwapCurrenciesIcon() {
       <path
         d="M2.25 7.625H15.75L11.25 3.125M16.0496 11.375H2.54962L7.04962 15.875"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

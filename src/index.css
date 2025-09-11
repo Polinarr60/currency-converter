@@ -11,6 +11,11 @@
   padding: 0;
   box-sizing: border-box;
   text-align: start;
+
+  &:focus {
+    outline: none;
+    border: none;
+  }
 }
 
 button {
@@ -28,7 +33,10 @@ body {
   --neutral-950-color: #0a0a0a;
   --neutral-500-color: #737373;
   --blue-700-color: #1447e6;
+  --blue-400-color: #51a2ff;
+  --blue-100-color: #dbeafe;
   --green-700-color: #008236;
+  --red-700-color: #c10007;
   --border-radius: 8px;
   --border-width: 1px;
 
@@ -106,4 +114,9 @@ body {
   border-radius: var(--border-radius);
   text-align: center;
   padding: 12px;
+}
+
+.fullfilled {
+  outline: 2px solid var(--blue-100-color);
+  border: 1px solid var(--blue-400-color);
 }

@@ -1,15 +1,18 @@
-import { createPortal } from 'react-dom';
 import styles from './ModalContainer.module.css';
 import { useModal } from 'contexts';
+import Portal from 'components/layout/Portal/Portal';
 
 const ModalContainer = () => {
   const { currentModal } = useModal();
 
-  if (!currentModal) return null;
-
-  return createPortal(
-    <div className={styles.root}>{currentModal.component}</div>,
-    document.body
+  return (
+    <>
+      {currentModal && (
+        <Portal>
+          (<div className={styles.root}>{currentModal.component}</div>) ,
+        </Portal>
+      )}
+    </>
   );
 };
 

@@ -12,12 +12,7 @@ export default function Header() {
         </p>
       </div>
 
-      <InfoBar
-        isOnline={true}
-        lastUpdated="2023-05-01 12:00:00"
-        onRefresh={() => {}}
-        isLoading={false}
-      />
+      <InfoBar />
     </div>
   );
 }

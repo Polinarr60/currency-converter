@@ -5,3 +5,5 @@ export { default as OnlineStatusIcon } from './OnlineStatusIcon';
 export { default as SwapCurrenciesIcon } from './SwapCurrenciesIcon';
 export { default as CrossIcon } from './CrossIcon';
 export { default as SearchIcon } from './SearchIcon';
+export { default as DollarIcon } from './DollarIcon';
+export { default as EuroIcon } from './EuroIcon';

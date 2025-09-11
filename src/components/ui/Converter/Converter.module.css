@@ -12,4 +12,10 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  position: relative;
+}
+
+.fullfilled {
+  border-color: var(--green-700-color);
+  background-color: #f0fdf4;
 }

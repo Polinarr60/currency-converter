@@ -3,27 +3,19 @@ import OnlineStatus from 'components/ui/statuses/OnlineStatus/OnlineStatus';
 import OfflineStatus from 'components/ui/statuses/OfflineStatus/OfflineStatus';
 import RefreshRates from 'components/ui/RefreshRates/RefreshRates';
 import UpdateInfo from 'components/ui/UpdateInfo/UpdateInfo';
+import { useNetworkStatus } from 'hooks';
+import { useCurrencyContext } from 'contexts';
 
-interface InfoBarProps {
-  isOnline: boolean;
-  lastUpdated: string | null;
-  onRefresh: () => void;
-  isLoading?: boolean;
-}
-
-export default function InfoBar({
-  isOnline,
-  lastUpdated,
-  onRefresh,
-  isLoading = false,
-}: InfoBarProps) {
+export default function InfoBar() {
+  const { getNewCurrencies, updatedDate } = useCurrencyContext();
+  const { isOnline } = useNetworkStatus();
   return (
     <div className={styles.root}>
       {isOnline ? <OnlineStatus /> : <OfflineStatus />}
 
-      <UpdateInfo lastUpdated={lastUpdated} />
+      <UpdateInfo updatedDate={updatedDate} isOnline={isOnline} />
 
-      <RefreshRates onRefresh={onRefresh} />
+      <RefreshRates onRefresh={getNewCurrencies} />
     </div>
   );
 }

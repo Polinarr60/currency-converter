@@ -1,11 +1,16 @@
-import { useState } from 'react';
 import styles from './CurrencySelectorInput.module.css';
 import { SearchIcon } from 'components/ui/icons';
 import clsx from 'clsx';
 
-export default function CurrencySelectorInput() {
-  const [searchTerm, setSearchTerm] = useState('');
+interface CurrencySelectorInputProps {
+  value: string;
+  onChange: (value: string) => void;
+}
 
+export default function CurrencySelectorInput({
+  value,
+  onChange,
+}: CurrencySelectorInputProps) {
   return (
     <div className={styles.root}>
       <div className={styles.searchIcon}>
@@ -14,9 +19,10 @@ export default function CurrencySelectorInput() {
       <input
         type="text"
         placeholder="Search currency"
-        value={searchTerm}
-        onChange={e => setSearchTerm(e.target.value)}
+        value={value}
+        onChange={e => onChange(e.target.value)}
         className={clsx('h3', styles.searchInput)}
+        autoFocus
       />
     </div>
   );
