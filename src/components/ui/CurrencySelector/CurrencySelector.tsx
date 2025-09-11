@@ -4,6 +4,7 @@ import { CrossIcon } from 'components/ui/icons';
 import CurrencySelectorInput from 'components/ui/CurrencySelectorInput/CurrencySelectorInput';
 import { useState } from 'react';
 import CurrencySelectorList from 'components/ui/CurrencySelectorList/CurrencySelectorList';
+import { useDebouncedValue } from 'hooks';
 
 interface CurrencySelectorProps {
   onSelect: (currency: string) => void;
@@ -16,7 +17,9 @@ export default function CurrencySelector({
   onClose,
   selectedCurrency,
 }: CurrencySelectorProps) {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 300);
+
   return (
     <div className={styles.root}>
       <div className={styles.header}>
@@ -29,10 +32,11 @@ export default function CurrencySelector({
         Choose a currency from the list below or use the search bar to find a
         specific currency.
       </p>
-      <CurrencySelectorInput value={searchTerm} onChange={setSearchTerm} />{' '}
+      <CurrencySelectorInput value={search} onChange={setSearch} />
       <CurrencySelectorList
         selectedCurrency={selectedCurrency}
         onClick={onSelect}
+        search={debouncedSearch}
       />
     </div>
   );

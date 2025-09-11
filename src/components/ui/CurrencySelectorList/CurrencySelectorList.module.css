@@ -10,4 +10,29 @@
 
 .currencyItem {
   width: 100%;
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease;
+  outline: none; /* Убираем стандартную обводку браузера */
+}
+
+.currencyItem:hover {
+  background-color: var(--blue-100-color);
+}
+
+.currencyItem:focus {
+  background-color: var(--blue-100-color);
+  outline: 2px solid var(--blue-400-color);
+  outline-offset: -2px;
+}
+
+.noResults {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  gap: 8px;
+  color: var(--neutral-500-color);
 }

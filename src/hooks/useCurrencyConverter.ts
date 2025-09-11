@@ -22,6 +22,10 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
     setDebouncedAmount(value);
   }, 250);
 
+  const normalizeNumber = (value: string): number => {
+    return +value.replace(',', '.');
+  };
+
   const [chosenCurrencies, setChosenCurrencies] = useState<IChosenCurrencies>({
     from: currencies?.[baseCurrency || 'EUR'] || null,
     to: currencies?.[baseCurrency || 'EUR'] || null,
@@ -37,7 +41,7 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
     }
 
     if (chosenCurrencies.from.code === chosenCurrencies.to.code) {
-      return +debouncedAmount;
+      return +debouncedAmount.replace(',', '.');
     }
 
     if (!debouncedAmount) {
@@ -56,14 +60,14 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
       rate = toRate / fromRate;
     }
 
-    return +debouncedAmount * rate;
+    return normalizeNumber(debouncedAmount) * rate;
   }, [debouncedAmount, chosenCurrencies, currencies, baseCurrency]);
 
   const swapCurrencies = () =>
     setChosenCurrencies(prev => ({ from: prev.to, to: prev.from }));
 
   const handleAmountChange = (value: string) => {
-    if (value === '' || /^[0-9]+([.,][0-9]+)?$/.test(value)) {
+    if (value === '' || /^[0-9]*[.,]?[0-9]*$/.test(value)) {
       setAmount(value);
       debouncedSetAmount(value);
     }

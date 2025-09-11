@@ -1,7 +1,7 @@
 .root {
   padding: 16px;
   max-width: 440px;
-  max-height: 440px;
+  height: 440px;
   display: flex;
   flex-direction: column;
   border-radius: 12px;

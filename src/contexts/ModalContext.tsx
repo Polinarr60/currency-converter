@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from 'react';
 
 interface Modal {
   id: string;
@@ -35,6 +41,17 @@ export const ModalProvider = ({ children }: ModalProviderProps) => {
   const closeModal = () => setCurrentModal(null);
 
   const isModalOpen = (id: string) => currentModal?.id === id;
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && currentModal) {
+        closeModal();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <ModalContext.Provider
