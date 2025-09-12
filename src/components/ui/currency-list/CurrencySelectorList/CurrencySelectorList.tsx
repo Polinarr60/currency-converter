@@ -1,5 +1,5 @@
 import styles from './CurrencySelectorList.module.css';
-import CurrencySelectorListItem from 'components/ui/currencyList/CurrencySelectorListItem/CurrencySelectorListItem';
+import CurrencySelectorListItem from 'components/ui/currency-list/CurrencySelectorListItem/CurrencySelectorListItem';
 import { useCurrencySelector } from 'hooks';
 
 interface CurrencySelectorListProps {

@@ -2,7 +2,7 @@ import { ClockIcon } from 'components/ui/icons';
 import styles from './UpdateInfo.module.css';
 import clsx from 'clsx';
 import { formatDate } from 'utils';
-import Skeleton from 'components/ui/shared/Skeleton/Skeleton';
+import Skeleton from 'components/shared/Skeleton/Skeleton';
 
 interface UpdateInfoProps {
   updatedDate: string | null;
@@ -11,7 +11,6 @@ interface UpdateInfoProps {
 
 export default function UpdateInfo({ updatedDate, isOnline }: UpdateInfoProps) {
   const getDisplayText = () => {
-    console.log('updatedDate', updatedDate, isOnline);
     if (!isOnline && updatedDate)
       return <span>Using cached rates from {formatDate(updatedDate)}</span>;
 

@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import styles from './Converter.module.css';
-import Currencies from 'components/ui/currencyConverter/Currencies/Currencies';
+import Currencies from 'components/ui/currency-converter/Currencies/Currencies';
 import { IChosenCurrencies, ISetChosenCurrenciesProps } from 'types';
 import { useCurrencyContext } from 'contexts';
-import Skeleton from 'components/ui/shared/Skeleton/Skeleton';
+import Skeleton from 'components/shared/Skeleton/Skeleton';
 
 interface ConverterProps {
   amount: string;

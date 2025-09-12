@@ -1,6 +1,6 @@
 import { SwapCurrenciesIcon } from 'components/ui/icons';
 import styles from './Currencies.module.css';
-import CurrencyField from 'components/ui/currencyConverter/CurrencyField/CurrencyField';
+import CurrencyField from 'components/ui/currency-converter/CurrencyField/CurrencyField';
 import { IChosenCurrencies, ISetChosenCurrenciesProps } from 'types';
 import { useCurrencyContext } from 'contexts';
 

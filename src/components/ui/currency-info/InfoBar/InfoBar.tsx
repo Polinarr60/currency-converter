@@ -1,10 +1,10 @@
 import styles from './InfoBar.module.css';
 import { useNetworkStatus } from 'hooks';
 import { useCurrencyContext } from 'contexts';
-import OnlineStatus from 'components/ui/currencyInfo/OnlineStatus/OnlineStatus';
-import RefreshRates from 'components/ui/currencyInfo/RefreshRates/RefreshRates';
-import UpdateInfo from 'components/ui/currencyInfo/UpdateInfo/UpdateInfo';
-import OfflineStatus from 'components/ui/currencyInfo/OfflineStatus/OfflineStatus';
+import OnlineStatus from 'components/ui/currency-info/OnlineStatus/OnlineStatus';
+import OfflineStatus from 'components/ui/currency-info/OfflineStatus/OfflineStatus';
+import UpdateInfo from 'components/ui/currency-info/UpdateInfo/UpdateInfo';
+import RefreshRates from 'components/ui/currency-info/RefreshRates/RefreshRates';
 
 export default function InfoBar() {
   const { updatedDate, getNewCurrencies } = useCurrencyContext();

@@ -4,7 +4,7 @@ import { useCurrencyContext, useModal } from 'contexts';
 import { lazy } from 'react';
 
 const CurrencySelector = lazy(
-  () => import('components/ui/currencyList/CurrencySelector/CurrencySelector')
+  () => import('components/ui/currency-list/CurrencySelector/CurrencySelector')
 );
 
 interface CurrencyFieldProps {

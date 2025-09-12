@@ -1,10 +1,10 @@
 import styles from './CurrencySelector.module.css';
 import clsx from 'clsx';
 import { CrossIcon } from 'components/ui/icons';
-import CurrencySelectorInput from 'components/ui/currencyList/CurrencySelectorInput/CurrencySelectorInput';
 import { useState } from 'react';
-import CurrencySelectorList from 'components/ui/currencyList/CurrencySelectorList/CurrencySelectorList';
 import { useDebouncedValue } from 'hooks';
+import CurrencySelectorInput from 'components/ui/currency-list/CurrencySelectorInput/CurrencySelectorInput';
+import CurrencySelectorList from 'components/ui/currency-list/CurrencySelectorList/CurrencySelectorList';
 
 interface CurrencySelectorProps {
   onSelect: (currency: string) => void;

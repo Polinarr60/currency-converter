@@ -1,9 +1,9 @@
 import { MainPage, ModalContainer, Error } from 'components/layout';
 import styles from './App.module.css';
 import { useCurrencyConverter } from 'hooks';
-import { Header } from 'components/ui/currencyInfo';
-import { Converter } from 'components/ui/currencyConverter';
-import { Conversion } from 'components/ui/currencyConversion';
+import { Conversion } from 'components/ui/currency-conversion';
+import { Header } from 'components/ui/currency-info';
+import { Converter } from 'components/ui/currency-converter';
 
 function App() {
   const {

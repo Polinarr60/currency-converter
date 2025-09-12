@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import styles from './Header.module.css';
-import InfoBar from 'components/ui/currencyInfo/InfoBar/InfoBar';
+import InfoBar from 'components/ui/currency-info/InfoBar/InfoBar';
 
 export default function Header() {
   return (

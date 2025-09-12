@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import styles from './Conversion.module.css';
 import { IChosenCurrencies } from 'types';
 import { useCurrencyContext } from 'contexts';
-import Skeleton from 'components/ui/shared/Skeleton/Skeleton';
+import Skeleton from 'components/shared/Skeleton/Skeleton';
 
 interface ConversionProps {
   amount: string;
