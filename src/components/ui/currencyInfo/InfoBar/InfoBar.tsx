@@ -4,14 +4,14 @@ import { useCurrencyContext } from 'contexts';
 import OnlineStatus from 'components/ui/currencyInfo/OnlineStatus/OnlineStatus';
 import RefreshRates from 'components/ui/currencyInfo/RefreshRates/RefreshRates';
 import UpdateInfo from 'components/ui/currencyInfo/UpdateInfo/UpdateInfo';
-import { OfflineStatusIcon } from 'components/ui/icons';
+import OfflineStatus from 'components/ui/currencyInfo/OfflineStatus/OfflineStatus';
 
 export default function InfoBar() {
   const { updatedDate, getNewCurrencies } = useCurrencyContext();
   const { isOnline } = useNetworkStatus();
   return (
     <div className={styles.root}>
-      {isOnline ? <OnlineStatus /> : <OfflineStatusIcon />}
+      {isOnline ? <OnlineStatus /> : <OfflineStatus />}
 
       <UpdateInfo updatedDate={updatedDate} isOnline={isOnline} />
 

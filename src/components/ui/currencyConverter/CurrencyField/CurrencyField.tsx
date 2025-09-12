@@ -39,7 +39,9 @@ export default function CurrencyField({
       </div>
       <div className={styles.currencyInfo}>
         <span className={clsx('h4', styles.currencyCode)}>{currencyCode}</span>
-        <span className="h6">{currenciesMap.get(currencyCode)?.name}</span>
+        <span className={clsx('h6', styles.name)}>
+          {currenciesMap.get(currencyCode)?.name}
+        </span>
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ export default function Conversion({
 
           <div className={styles.rates}>
             <div className={styles.rateItem}>
-              <span className="h4">Exchange Rate</span>
+              <span className={clsx('h4', styles.currency)}>Exchange Rate</span>
               <span className="h4">
                 1 {chosenCurrencies.fromCurrency.code} ={' '}
                 {chosenCurrencies.toCurrency.rate}{' '}
@@ -47,7 +47,7 @@ export default function Conversion({
               </span>
             </div>
             <div className={styles.rateItem}>
-              <span className="h4">Inverse Rate</span>
+              <span className={clsx('h4', styles.currency)}>Inverse Rate</span>
               <span className="h4">
                 1 {chosenCurrencies.toCurrency.code} ={' '}
                 {chosenCurrencies.fromCurrency.rate}{' '}

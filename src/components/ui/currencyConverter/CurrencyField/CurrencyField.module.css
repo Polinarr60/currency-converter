@@ -33,3 +33,7 @@
 .currencyCode {
   font-size: 14px;
 }
+
+.name {
+  color: var(--neutral-500-color);
+}

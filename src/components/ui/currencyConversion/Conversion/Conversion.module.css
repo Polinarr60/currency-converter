@@ -59,6 +59,7 @@
   padding: 8px 12px;
   color: var(--neutral-500-color);
   text-align: center;
+  line-height: normal;
 }
 
 .skeleton {
@@ -66,7 +67,7 @@
   min-width: 336px;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 1024px) {
   .root,
   .skeleton {
     max-width: none;
