@@ -6,7 +6,7 @@ import { useError } from 'contexts';
 
 export default function Error() {
   const { error, hideError } = useError();
-  const duration = 5000;
+  const duration = 2500;
   useEffect(() => {
     if (!!error && duration > 0) {
       const timer = setTimeout(() => {

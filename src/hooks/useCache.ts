@@ -1,10 +1,11 @@
 import { STORAGE_KEYS } from 'constants/localStorage';
 import { useError } from 'contexts';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { ICachedCurrency, ICachedItem, UseCacheRes } from 'types';
 
 export const useCache = (): UseCacheRes => {
   const { showError } = useError();
+  const [isCacheLoaded, setIsCacheLoaded] = useState(false);
   const [cachedCurrancy, setCachedCurrancy] = useState<ICachedCurrency>({
     amount: '',
     fromCurrency: null,
@@ -21,17 +22,20 @@ export const useCache = (): UseCacheRes => {
         if (storedData) {
           const parsedData = JSON.parse(storedData);
           setCachedCurrancy(prev => ({ ...prev, ...parsedData }));
+
           return;
         }
       } catch {
         showError('Error loading currency data');
+      } finally {
+        setIsCacheLoaded(true);
       }
     };
 
     loadCachedCurrency();
   }, []);
 
-  const setCachedData = (data: ICachedItem) => {
+  const setCachedData = useCallback((data: ICachedItem) => {
     try {
       setCachedCurrancy(prev => {
         const newData = { ...prev, ...data };
@@ -44,10 +48,11 @@ export const useCache = (): UseCacheRes => {
     } catch {
       showError('Error saving data');
     }
-  };
+  }, []);
 
   return {
     cachedCurrancy,
     setCachedData,
+    isCacheLoaded,
   };
 };

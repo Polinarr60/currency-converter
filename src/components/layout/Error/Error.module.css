@@ -21,12 +21,12 @@
 
 .toast {
   display: flex;
+  justify-content: center;
   align-items: center;
   padding: 12px;
   background: #fef2f2;
   border: var(--border-width) solid #ffc9c9;
   border-radius: var(--border-radius);
   color: var(--red-700-color);
-  min-width: 300px;
   max-width: 500px;
 }

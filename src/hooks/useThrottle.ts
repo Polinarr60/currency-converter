@@ -1,11 +1,11 @@
 import { useRef, useCallback } from 'react';
 
-export const useThrottle = <T extends (...args: any[]) => any>(
+export const useThrottle = <T extends (...args: unknown[]) => unknown>(
   callback: T,
-  delay: number
+  delay: number,
+  onThrottled?: () => void
 ): T => {
   const lastCall = useRef<number>(0);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   return useCallback(
     (...args: Parameters<T>) => {
@@ -15,19 +15,9 @@ export const useThrottle = <T extends (...args: any[]) => any>(
         lastCall.current = now;
         callback(...args);
       } else {
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-        }
-
-        timeoutRef.current = setTimeout(
-          () => {
-            lastCall.current = Date.now();
-            callback(...args);
-          },
-          delay - (now - lastCall.current)
-        );
+        onThrottled?.();
       }
     },
-    [callback, delay]
+    [callback, delay, onThrottled]
   ) as T;
 };
