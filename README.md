@@ -1,6 +1,6 @@
 # Currency Converter
 
-### Vercel: https://currency-converter-seven-lovat.vercel.app/
+### Vercel: https://currency-converter-581o.vercel.app/
 
 ## Requirements for Running
 
