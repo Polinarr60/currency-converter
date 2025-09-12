@@ -19,4 +19,13 @@
   width: 42px;
   height: 42px;
   aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+  .root {
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+  }
 }

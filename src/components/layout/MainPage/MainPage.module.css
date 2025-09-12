@@ -1,11 +1,17 @@
 .root {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 30px;
   width: 100%;
   max-width: 1000px;
+  height: 100%;
+  padding-top: 20px;
+}
+
+.header {
+  width: 100%;
 }
 
 .body {
@@ -13,16 +19,39 @@
   display: flex;
   justify-content: space-between;
   gap: 30px;
+  flex: 1;
+  align-items: flex-start;
 }
 
 .leftSide {
   flex: 1;
-  max-height: 193px;
+  width: 100%;
 }
 
 .rightSide {
-  flex: 1;
-  min-height: 318px;
   max-width: 336px;
-  min-height: 318px;
+}
+
+@media (max-width: 780px) {
+  .body {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .rightSide {
+    width: 100%;
+    max-width: none;
+  }
+
+  .leftSide {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .root,
+  .body {
+    justify-content: flex-start;
+  }
 }

@@ -3,5 +3,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 23px;
+}
+
+@media (max-width: 480px) {
+  .root {
+    flex-direction: column;
+    height: auto;
+  }
 }

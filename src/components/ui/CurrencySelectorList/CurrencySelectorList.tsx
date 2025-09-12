@@ -16,6 +16,7 @@ export default function CurrencySelectorList({
 }: CurrencySelectorListProps) {
   const { currenciesMap } = useCurrencyContext();
   const selectedItemRef = useRef<HTMLLIElement>(null);
+  const focusedItemRef = useRef<HTMLLIElement>(null);
 
   const currenciesArray = Array.from(currenciesMap.values());
 
@@ -29,11 +30,26 @@ export default function CurrencySelectorList({
     return codeMatch || nameMatch;
   });
 
-  useEffect(() => {
-    if (selectedItemRef.current) {
-      selectedItemRef.current.focus();
+  const handleListKeyDown = (e: React.KeyboardEvent, currencyCode: string) => {
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        break;
+      case 'Enter':
+        e.preventDefault();
+        onClick(currencyCode);
+        break;
     }
-  }, [selectedCurrency, filteredCurrencies]);
+  };
+
+  useEffect(() => {
+    if (focusedItemRef.current) {
+      focusedItemRef.current.focus();
+    }
+  }, []);
 
   return (
     <ul className={styles.root}>
@@ -44,11 +60,13 @@ export default function CurrencySelectorList({
             ref={currency.code === selectedCurrency ? selectedItemRef : null}
             className={styles.currencyItem}
             onClick={() => onClick(currency.code)}
+            onKeyDown={e => handleListKeyDown(e, currency.code)}
+            tabIndex={0}
           >
             <CurrencySelectorListItem
+              isActive={currency.code === selectedCurrency}
               selectedCurrency={currency.code}
               currencyIcon={currency.symbol}
-              isActive={currency.code === selectedCurrency}
             />
           </li>
         ))

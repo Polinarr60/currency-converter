@@ -6,6 +6,8 @@
   border: var(--base-border);
   border-radius: 16px;
   width: 100%;
+  flex: 1;
+  height: 193px;
 }
 
 .amount {
@@ -18,4 +20,19 @@
 .fullfilled {
   border-color: var(--green-700-color);
   background-color: #f0fdf4;
+}
+
+.skeleton {
+  flex: 1;
+  height: 193px;
+}
+
+@media (max-width: 780px) {
+  .root {
+    min-height: 300px;
+  }
+
+  .skeleton {
+    min-height: 300px;
+  }
 }

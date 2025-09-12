@@ -9,7 +9,7 @@ interface ConverterProps {
   amount: string;
   setAmount: (value: string) => void;
   chosenCurrencies: IChosenCurrencies;
-  setChosenCurrencies: (value: IChosenCurrencies) => void;
+  setChosenCurrencies: (field: 'from' | 'to', currency: string) => void;
   swapCurrencies: () => void;
 }
 
@@ -26,7 +26,7 @@ export default function Converter({
   return (
     <>
       {isLoading || !fromCurrency || !toCurrency ? (
-        <Skeleton />
+        <Skeleton className={styles.skeleton} />
       ) : (
         <div className={styles.root}>
           <div className={styles.amount}>

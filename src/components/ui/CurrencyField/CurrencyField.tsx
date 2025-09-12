@@ -5,7 +5,7 @@ import CurrencySelector from 'components/ui/CurrencySelector/CurrencySelector';
 
 interface CurrencyFieldProps {
   currencyCode: string;
-  onChange: (currency: any) => void;
+  onChange: (currency: string) => void;
 }
 
 export default function CurrencyField({
@@ -19,8 +19,8 @@ export default function CurrencyField({
     openModal(
       'currency-selector',
       <CurrencySelector
-        onSelect={currency => {
-          onChange(currency);
+        onSelect={currencyCode => {
+          onChange(currencyCode);
           closeModal();
         }}
         onClose={closeModal}

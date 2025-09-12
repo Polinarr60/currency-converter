@@ -1,35 +1,34 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useCurrencyContext } from 'contexts';
+import { useCurrencyContext, useError } from 'contexts';
 import { IChosenCurrencies } from 'types';
-import { useDebounce } from 'utils';
+import { useCache } from 'hooks/useCache';
+import { useDebouncedValue } from './useDebouncedValue';
 
 interface UseCurrencyConverterRes {
   amount: string;
   setAmount: (value: string) => void;
   chosenCurrencies: IChosenCurrencies;
-  setChosenCurrencies: (value: IChosenCurrencies) => void;
+  setChosenCurrencies: (field: 'from' | 'to', currency: string) => void;
   swapCurrencies: () => void;
   conversionResult: number | null;
 }
 
 export const useCurrencyConverter = (): UseCurrencyConverterRes => {
+  const { showError } = useError();
   const { currencies, baseCurrency } = useCurrencyContext();
+  const { cachedCurrancy, setCachedData } = useCache();
 
   const [amount, setAmount] = useState<string>('');
-  const [debouncedAmount, setDebouncedAmount] = useState<string>('');
+  const debouncedAmount = useDebouncedValue(amount, 250);
 
-  const debouncedSetAmount = useDebounce((value: string) => {
-    setDebouncedAmount(value);
-  }, 250);
+  const [chosenCurrencies, setChosenCurrencies] = useState<IChosenCurrencies>({
+    from: null,
+    to: null,
+  });
 
   const normalizeNumber = (value: string): number => {
     return +value.replace(',', '.');
   };
-
-  const [chosenCurrencies, setChosenCurrencies] = useState<IChosenCurrencies>({
-    from: currencies?.[baseCurrency || 'EUR'] || null,
-    to: currencies?.[baseCurrency || 'EUR'] || null,
-  });
 
   const conversionResult = useMemo(() => {
     if (!chosenCurrencies.from || !chosenCurrencies.to || !currencies) {
@@ -41,7 +40,7 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
     }
 
     if (chosenCurrencies.from.code === chosenCurrencies.to.code) {
-      return +debouncedAmount.replace(',', '.');
+      return normalizeNumber(debouncedAmount);
     }
 
     if (!debouncedAmount) {
@@ -63,30 +62,86 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
     return normalizeNumber(debouncedAmount) * rate;
   }, [debouncedAmount, chosenCurrencies, currencies, baseCurrency]);
 
-  const swapCurrencies = () =>
-    setChosenCurrencies(prev => ({ from: prev.to, to: prev.from }));
+  const swapCurrencies = () => {
+    setChosenCurrencies(prev => {
+      if (prev.from && prev.to) {
+        setCachedData({
+          fromCurrency: prev.to.code,
+          toCurrency: prev.from.code,
+        });
+        return { from: prev.to, to: prev.from };
+      }
+      return prev;
+    });
+  };
 
   const handleAmountChange = (value: string) => {
     if (value === '' || /^[0-9]*[.,]?[0-9]*$/.test(value)) {
       setAmount(value);
-      debouncedSetAmount(value);
+      setCachedData({ amount: value });
+    }
+  };
+
+  const handleCurrencyChange = (field: 'from' | 'to', currency: string) => {
+    const newValue = currencies?.[currency];
+    if (!newValue)
+      showError(
+        `Currency ${currency} not found. The convertion will be canceled`
+      );
+    else {
+      setChosenCurrencies(prev => {
+        const newCurrencies = { ...prev, [field]: currency };
+
+        setCachedData({
+          [field]: currency,
+        });
+
+        return newCurrencies;
+      });
     }
   };
 
   useEffect(() => {
-    if (currencies && baseCurrency) {
-      setChosenCurrencies({
-        from: currencies[baseCurrency],
-        to: currencies[baseCurrency],
-      });
+    if (cachedCurrancy.amount) {
+      setAmount(cachedCurrancy.amount);
     }
-  }, [currencies, baseCurrency]);
+  }, [cachedCurrancy.amount]);
+
+  useEffect(() => {
+    if (currencies && baseCurrency) {
+      if (cachedCurrancy.fromCurrency && cachedCurrancy.toCurrency) {
+        const fromCurrency = currencies[cachedCurrancy.fromCurrency];
+        const toCurrency = currencies[cachedCurrancy.toCurrency];
+
+        if (fromCurrency && toCurrency) {
+          setChosenCurrencies({
+            from: fromCurrency,
+            to: toCurrency,
+          });
+          return;
+        }
+      }
+
+      const baseCurrencyObj = currencies[baseCurrency];
+      if (baseCurrencyObj) {
+        setChosenCurrencies({
+          from: baseCurrencyObj,
+          to: baseCurrencyObj,
+        });
+      }
+    }
+  }, [
+    currencies,
+    baseCurrency,
+    cachedCurrancy.fromCurrency,
+    cachedCurrancy.toCurrency,
+  ]);
 
   return {
     amount,
     setAmount: handleAmountChange,
     chosenCurrencies,
-    setChosenCurrencies,
+    setChosenCurrencies: handleCurrencyChange,
     swapCurrencies,
     conversionResult,
   };

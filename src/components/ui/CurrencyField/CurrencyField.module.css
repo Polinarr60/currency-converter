@@ -3,6 +3,7 @@
   gap: 12px;
   height: 42px;
   padding: 6px 8px;
+  overflow: hidden;
 }
 
 .currencyIcon {
@@ -17,6 +18,7 @@
   border: 1px solid #bedbff;
   border-radius: 50%;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .currencyInfo {
@@ -24,6 +26,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .currencyCode {

@@ -2,11 +2,10 @@ import { SwapCurrenciesIcon } from 'components/ui/icons';
 import styles from './Currencies.module.css';
 import CurrencyField from 'components/ui/CurrencyField/CurrencyField';
 import { IChosenCurrencies } from 'types';
-import { useCurrencyContext, useError } from 'contexts';
 
 interface CurrenciesProps {
   chosenCurrencies: IChosenCurrencies;
-  setChosenCurrencies: (value: IChosenCurrencies) => void;
+  setChosenCurrencies: (field: 'from' | 'to', currency: string) => void;
   swapCurrencies: () => void;
 }
 
@@ -16,17 +15,6 @@ export default function Currencies({
   swapCurrencies,
 }: CurrenciesProps) {
   const { from: fromCurrency, to: toCurrency } = chosenCurrencies;
-  const { currencies } = useCurrencyContext();
-  const { showError } = useError();
-
-  const handleChange = (currency: string) => {
-    const newValue = currencies?.[currency];
-    if (newValue) return newValue;
-    showError(
-      `Currency ${currency} not found. The convertion will be canceled`
-    );
-    return { code: currency, rate: -1 };
-  };
 
   return (
     <div className={styles.root}>
@@ -35,12 +23,7 @@ export default function Currencies({
         {fromCurrency && (
           <CurrencyField
             currencyCode={fromCurrency.code}
-            onChange={currency =>
-              setChosenCurrencies({
-                ...chosenCurrencies,
-                from: handleChange(currency),
-              })
-            }
+            onChange={currency => setChosenCurrencies('from', currency)}
           />
         )}
       </div>
@@ -54,12 +37,7 @@ export default function Currencies({
         {toCurrency && (
           <CurrencyField
             currencyCode={toCurrency.code}
-            onChange={currency =>
-              setChosenCurrencies({
-                ...chosenCurrencies,
-                to: handleChange(currency),
-              })
-            }
+            onChange={currency => setChosenCurrencies('to', currency)}
           />
         )}
       </div>

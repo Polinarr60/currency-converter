@@ -49,9 +49,12 @@ export const ModalProvider = ({ children }: ModalProviderProps) => {
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    if (currentModal) {
+      document.addEventListener('keydown', handleKeyDown);
+    }
+
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [currentModal]);
 
   return (
     <ModalContext.Provider

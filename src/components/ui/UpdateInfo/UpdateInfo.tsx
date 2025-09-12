@@ -11,9 +11,8 @@ interface UpdateInfoProps {
 
 export default function UpdateInfo({ updatedDate, isOnline }: UpdateInfoProps) {
   const getDisplayText = () => {
-    if (!isOnline) {
-      return 'Using cached rates from ...';
-    }
+    if (!isOnline && updatedDate)
+      return `Using cached rates from ${formatDate(updatedDate)}`;
 
     if (updatedDate) {
       return `Last updated: ${formatDate(updatedDate)}`;

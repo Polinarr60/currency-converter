@@ -21,15 +21,15 @@ export default function Conversion({
   return (
     <>
       {isLoading || !fromCurrency || !toCurrency ? (
-        <Skeleton />
+        <Skeleton className={styles.skeleton} />
       ) : (
         <div className={styles.root}>
           <h3 className="h2">Conversion result</h3>
 
           <div className={styles.result}>
             <div className="h0">
-              {`${currenciesMap.get(toCurrency.code)?.symbol}
-              ${conversionResult || 0}`}
+              ${currenciesMap.get(toCurrency.code)?.symbol}$
+              {conversionResult || 0}
             </div>
             <div className={clsx('h5', styles.currency)}>
               {amount || 0} {fromCurrency.code} =

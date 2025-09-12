@@ -7,8 +7,9 @@ import {
 } from 'react';
 import { CurrenciesObject, ICurrency, IDopCurrency } from 'types';
 import { getCurrencies } from 'utils/handleCurrencies';
-import { useError } from 'contexts/ErrorContext';
 import currenciesData from 'data/currencies.json';
+import { useCache } from 'hooks/useCache';
+import { useNetworkStatus } from 'hooks';
 
 interface CurrencyContextType {
   currencies: CurrenciesObject | null;
@@ -39,11 +40,13 @@ interface CurrencyProviderProps {
 }
 
 export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
-  const { showError } = useError();
+  const { cachedCurrancy, setCachedData } = useCache();
+  const { isOnline } = useNetworkStatus();
   const [currencies, setCurrencies] = useState<CurrenciesObject | null>(null);
   const [updatedDate, setUpdatedDate] = useState<string | null>(null);
   const [baseCurrency, setBaseCurrency] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   const currenciesMap = new Map();
   currenciesData.forEach(currency => {
@@ -53,7 +56,7 @@ export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
   const getNewCurrencies = async () => {
     try {
       setIsLoading(true);
-      const newCurrencies = await getCurrencies(baseCurrency || '');
+      const newCurrencies = await getCurrencies();
       const currenciesObject = Object.entries(newCurrencies.rates).reduce(
         (acc, [currency, rate]) => {
           acc[currency] = {
@@ -68,15 +71,51 @@ export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
       setCurrencies(currenciesObject);
       setUpdatedDate(newCurrencies.date);
       setBaseCurrency(newCurrencies.base);
-    } catch (error) {
-      showError(error as string);
+
+      setCachedData({
+        timestamp: newCurrencies.date,
+        rates: newCurrencies.rates,
+        base: newCurrencies.base,
+      });
+    } catch {
+      if (cachedCurrancy) {
+        setCurrencies(cachedCurrancy.rates);
+        setBaseCurrency(cachedCurrancy.base);
+        setUpdatedDate(cachedCurrancy.timestamp);
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    getNewCurrencies();
+    if (!isInitialized) {
+      if (cachedCurrancy && cachedCurrancy.rates && cachedCurrancy.base) {
+        setCurrencies(cachedCurrancy.rates);
+        setBaseCurrency(cachedCurrancy.base);
+        setUpdatedDate(cachedCurrancy.timestamp);
+
+        if (isOnline) {
+          getNewCurrencies();
+        }
+      } else {
+        getNewCurrencies();
+      }
+      setIsInitialized(true);
+    }
+  }, [cachedCurrancy, isOnline, isInitialized]);
+
+  useEffect(() => {
+    const interval = setInterval(
+      () => {
+        if (navigator.onLine) {
+          getNewCurrencies();
+        }
+      },
+      5 * 60 * 1000
+    );
+
+    return () => clearInterval(interval);
   }, []);
 
   return (

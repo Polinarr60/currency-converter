@@ -13,7 +13,6 @@
   cursor: pointer;
   border-radius: var(--border-radius);
   transition: background-color 0.2s ease;
-  outline: none; /* Убираем стандартную обводку браузера */
 }
 
 .currencyItem:hover {
@@ -21,9 +20,7 @@
 }
 
 .currencyItem:focus {
-  background-color: var(--blue-100-color);
-  outline: 2px solid var(--blue-400-color);
-  outline-offset: -2px;
+  background: #f5f5f5;
 }
 
 .noResults {
@@ -35,4 +32,38 @@
   text-align: center;
   gap: 8px;
   color: var(--neutral-500-color);
+}
+
+/* Mobile styles (≤ 480px) */
+@media (max-width: 480px) {
+  .root {
+    gap: 4px;
+  }
+
+  .currencyItem {
+    padding: 8px;
+    min-height: 44px;
+  }
+
+  .noResults {
+    padding: 20px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Desktop styles (≥ 1024px) */
+@media (min-width: 1024px) {
+  .root {
+    gap: 12px;
+  }
+
+  .currencyItem {
+    padding: 12px;
+    min-height: 52px;
+  }
+
+  .noResults {
+    padding: 60px 30px;
+    font-size: 16px;
+  }
 }

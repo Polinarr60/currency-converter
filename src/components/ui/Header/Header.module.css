@@ -1,7 +1,7 @@
 .root {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 100%;
   gap: 30px;
@@ -17,4 +17,14 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .root {
+    justify-content: center;
+  }
+
+  .details h1 {
+    text-align: center;
+  }
 }
