@@ -11,11 +11,12 @@ interface UpdateInfoProps {
 
 export default function UpdateInfo({ updatedDate, isOnline }: UpdateInfoProps) {
   const getDisplayText = () => {
+    console.log('updatedDate', updatedDate, isOnline);
     if (!isOnline && updatedDate)
-      return `Using cached rates from ${formatDate(updatedDate)}`;
+      return <span>Using cached rates from {formatDate(updatedDate)}</span>;
 
     if (updatedDate) {
-      return `Last updated: ${formatDate(updatedDate)}`;
+      return <span>Last updated: {formatDate(updatedDate)}</span>;
     }
 
     return <Skeleton className={styles.skeleton} />;
@@ -26,7 +27,7 @@ export default function UpdateInfo({ updatedDate, isOnline }: UpdateInfoProps) {
       <div className={styles.icon}>
         <ClockIcon />
       </div>
-      <span>{getDisplayText()}</span>
+      {getDisplayText()}
     </div>
   );
 }
