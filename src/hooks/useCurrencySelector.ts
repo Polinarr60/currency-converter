@@ -7,7 +7,7 @@ interface UseCurrencySelectorProps {
   onClick: (item: string) => void;
 }
 
-interface UseCurrencySelectorReturn {
+interface UseCurrencySelectorRes {
   focusedIndex: number;
   handleKeyDown: (e: React.KeyboardEvent) => void;
   filteredCurrencies: IDopCurrency[];
@@ -17,7 +17,7 @@ interface UseCurrencySelectorReturn {
 export const useCurrencySelector = ({
   search,
   onClick,
-}: UseCurrencySelectorProps): UseCurrencySelectorReturn => {
+}: UseCurrencySelectorProps): UseCurrencySelectorRes => {
   const { currenciesMap } = useCurrencyContext();
   const [focusedIndex, setFocusedIndex] = useState(0);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);

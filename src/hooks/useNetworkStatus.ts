@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 
-interface IUseNetworkStatus {
+interface UseNetworkStatusRes {
   isOnline: boolean;
 }
 
-export const useNetworkStatus = (): IUseNetworkStatus => {
+export const useNetworkStatus = (): UseNetworkStatusRes => {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {

@@ -1,7 +1,13 @@
 import { STORAGE_KEYS } from 'constants/localStorage';
 import { useError } from 'contexts';
 import { useState, useEffect, useCallback } from 'react';
-import { ICachedCurrency, ICachedItem, UseCacheRes } from 'types';
+import { ICachedCurrency, ICachedItem } from 'types';
+
+interface UseCacheRes {
+  cachedCurrancy: ICachedCurrency;
+  setCachedData: (data: ICachedItem) => void;
+  isCacheLoaded: boolean;
+}
 
 export const useCache = (): UseCacheRes => {
   const { showError } = useError();

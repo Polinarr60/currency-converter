@@ -95,10 +95,3 @@ src/
 3. Application calculates exchange rate between currencies
 4. Shows conversion result
 5. All data is saved for next use
-
-### Features
-
-- **Works offline** - uses saved exchange rates
-- **Auto-update** - rates update automatically
-- **Fast input** - results appear immediately while typing
-- **Convenient interface** - currencies can be swapped with one button

@@ -12,7 +12,7 @@ interface RefreshRatesProps {
 const RefreshRates = ({ onRefresh }: RefreshRatesProps) => {
   const { showError } = useError();
 
-  const throttledRefresh = useThrottle(onRefresh, 3000, () =>
+  const throttledRefresh = useThrottle<() => void>(onRefresh, 3000, () =>
     showError('Please wait before refreshing again')
   );
 

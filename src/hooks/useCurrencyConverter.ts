@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useCurrencyContext, useError } from 'contexts';
 import { IChosenCurrencies, ISetChosenCurrenciesProps } from 'types';
 import { useDebouncedValue, useNetworkStatus } from 'hooks';
+import { normalizeNumber } from 'utils';
 
 interface UseCurrencyConverterRes {
   amount: string;
@@ -24,16 +25,12 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
   const { isOnline } = useNetworkStatus();
 
   const [amount, setAmount] = useState<string>('');
-  const debouncedAmount = useDebouncedValue(amount, 250);
+  const debouncedAmount = useDebouncedValue<string>(amount, 250);
 
   const [chosenCurrencies, setChosenCurrencies] = useState<IChosenCurrencies>({
     fromCurrency: null,
     toCurrency: null,
   });
-
-  const normalizeNumber = (value: string): number => {
-    return +value.replace(',', '.');
-  };
 
   const conversionResult = useMemo(() => {
     if (
@@ -90,10 +87,7 @@ export const useCurrencyConverter = (): UseCurrencyConverterRes => {
   };
 
   const handleAmountChange = (value: string) => {
-    if (value === '' || /^[0-9]*[.,]?[0-9]*$/.test(value)) {
-      setAmount(value);
-      // setCachedData({ amount: value });
-    }
+    if (value === '' || /^[0-9]*[.,]?[0-9]*$/.test(value)) setAmount(value);
   };
 
   useEffect(() => {

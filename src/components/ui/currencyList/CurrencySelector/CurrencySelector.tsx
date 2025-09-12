@@ -18,7 +18,7 @@ export default function CurrencySelector({
   selectedCurrency,
 }: CurrencySelectorProps) {
   const [search, setSearch] = useState('');
-  const debouncedSearch = useDebouncedValue(search, 300);
+  const debouncedSearch = useDebouncedValue<string>(search, 300);
 
   return (
     <div className={styles.root}>

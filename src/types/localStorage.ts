@@ -1,4 +1,4 @@
-import { ICurrencyRates } from './currency';
+import { ICurrencyRates } from 'types';
 
 export interface ICachedCurrency {
   amount: string;
@@ -10,9 +10,3 @@ export interface ICachedCurrency {
 }
 
 export type ICachedItem = Partial<ICachedCurrency>;
-
-export interface UseCacheRes {
-  cachedCurrancy: ICachedCurrency;
-  setCachedData: (data: ICachedItem) => void;
-  isCacheLoaded: boolean;
-}
